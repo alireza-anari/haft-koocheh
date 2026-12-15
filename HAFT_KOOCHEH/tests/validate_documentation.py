@@ -75,6 +75,7 @@ def validate() -> None:
     assert {x for x in sources if x.endswith(".gd")} | {x for x in sources if x.endswith(".py")} == EXPECTED_SCRIPTS
     assert {x for x in sources if x.endswith(".tscn")} == EXPECTED_SCENES
     assert {x for x in sources if x.endswith(".svg")} == EXPECTED_ASSETS
+    assert {x for x in sources if x.endswith(".webp")} == {"assets/characters/hero_atlas.webp"}
     assert not (ROOT / "export_presets.cfg").exists()
     brief = ROOT / "docs/PHASE_1_5_ART_DIRECTION_GAMEPLAY_BRIEF.md"
     assert brief.is_file() and "Persian storybook cinema" in brief.read_text(encoding="utf-8")
