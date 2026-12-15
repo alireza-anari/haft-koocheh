@@ -162,7 +162,10 @@ jobs:
           PY
           "$GODOT_BIN" --headless --editor --path "$ANDROID_PROJECT_DIR" --quit
 
-          if [[ -f "$ANDROID_PROJECT_DIR/scenes/gameplay/coin_score_prototype.tscn" ]]; then
+          if [[ -f "$ANDROID_PROJECT_DIR/scenes/gameplay/bazaar_vertical_slice.tscn" ]]; then
+            PROTOTYPE_SCENE="res://scenes/gameplay/bazaar_vertical_slice.tscn"
+            PROTOTYPE_KIND="phase_1_5_bazaar"
+          elif [[ -f "$ANDROID_PROJECT_DIR/scenes/gameplay/coin_score_prototype.tscn" ]]; then
             PROTOTYPE_SCENE="res://scenes/gameplay/coin_score_prototype.tscn"
             PROTOTYPE_KIND="coin_score"
           elif [[ -f "$ANDROID_PROJECT_DIR/scenes/gameplay/failure_prototype.tscn" ]]; then
