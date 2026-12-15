@@ -42,6 +42,7 @@ EXPECTED_ART = {
     "assets/characters/hero_leg.svg",
     "assets/characters/hero_arm.svg",
     "assets/characters/hero_scarf.svg",
+    "assets/characters/hero_atlas.webp",
     "assets/collectibles/coin.svg",
     "assets/environments/bazaar_panorama.svg",
     "assets/environments/finish_gate.svg",
@@ -70,12 +71,16 @@ def validate() -> None:
     assert actual_code == EXPECTED_SCRIPTS
     assert rel_files("scenes", ".tscn") == EXPECTED_SCENES
     assert rel_files("assets", ".svg") == EXPECTED_ART
+    assert rel_files("assets", ".webp") == {"assets/characters/hero_atlas.webp"}
     assert not any(p.is_file() and p.suffix in {".tres", ".cs", ".csproj"} for p in ROOT.rglob("*"))
     assert not (ROOT / "export_presets.cfg").exists()
     assert "[autoload]" not in project_text
 
     for asset in EXPECTED_ART:
         ET.parse(ROOT / asset)
+    from PIL import Image
+    with Image.open(ROOT / "assets/characters/hero_atlas.webp") as atlas:
+        assert atlas.size == (384, 80) and atlas.mode == "RGBA"
 
     for scene in EXPECTED_SCENES:
         text = (ROOT / scene).read_text(encoding="utf-8")
