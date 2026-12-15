@@ -1,6 +1,6 @@
 # گزارش پیاده‌سازی — مرحله ۱.۵ هفت‌کوچه
 
-وضعیت: **Vertical Slice یکپارچه در مخزن ثبت شده؛ تأیید Godot و Android هنوز Pending است.**
+وضعیت: **Godot Import، تست خودکار پایان کامل مرحله و خروجی Debug APK موفق؛ تست دستگاه فیزیکی Pending است.**
 شاخه: `phase-1.5-art-direction-gameplay`
 مبنای شاخه: نسخه canonical مرحله ۱.۳ از `main`
 مرجع طراحی: [سند Art Direction و Vertical Slice](PHASE_1_5_ART_DIRECTION_GAMEPLAY_BRIEF.md)
@@ -56,16 +56,27 @@
 
 | Gate | وضعیت |
 |---|---|
-| بررسی ایستای سورس | منتظر اجرای CI |
-| Import و Parse واقعی Godot 4.7.2 | Pending |
-| اجرای headless و graphical | Pending |
+| بررسی ایستای سورس | PASS — CI |
+| Import و Parse واقعی Godot 4.7.2 | PASS — CI |
+| اجرای headless و پایان کامل مرحله | PASS — full-stage integration test؛ graphical visual QA همچنان Pending |
 | بازبینی واقعی ترکیب و خوانایی تصویر | Pending |
 | بررسی کامل پرش‌ها و برخوردهای مرحله | Pending |
-| Export و امضای APK | Pending |
+| Export دو Debug APK و بررسی خروجی | PASS — CI |
 | نصب و تست روی Samsung A16 | Pending |
 | اندازه‌گیری FPS، memory و input latency روی دستگاه | Pending |
 
-## ۶. محدودیت نسخه فعلی
+## ۶. شواهد Build تأییدشده
+
+- CI run: `49627759397` — موفق.
+- Build source commit: `cdeeb729f3bef3ea3c8b32d92a34edcd102a3c11`.
+- Godot: `4.7.2.stable.official.ed1daf0bf`؛ JDK 17؛ Android platform 35؛ ABI `arm64-v8a`.
+- `minSdk=24` و `targetSdk=36`؛ فقط Debug signing، بدون کلید انتشار Release.
+- Gameplay APK: `HAFT_KOOCHEH_gameplay_prototype_debug.apk`، حجم 28,573,155 bytes، SHA-256: `4c373e8333b4cf09c55d0d8c684b0dadd51b798ec3a9630758f2099aeb219525`.
+- Title APK: `HAFT_KOOCHEH_title_debug.apk`، حجم 28,573,155 bytes، SHA-256: `4d8cc403c5d013cca632de0ff81b1b6bda451e267b25d9a5d70256d8553f304f`.
+- Full-stage automated playthrough: موفق؛ قهرمان از دو صندوق، سه شکاف، دو Hazard عبور کرد و Finish را فعال کرد.
+- Artifact در GitHub Actions با نام `haft-koocheh-android-debug-apks` بارگذاری شد؛ تست نصب روی گوشی واقعی هنوز انجام نشده است.
+
+## ۷. محدودیت نسخه فعلی
 
 این یک Vertical Slice برای اثبات اتصال Art، Player، موانع، سکه، HUD و پایان مرحله است؛ هنوز نسخه نهایی محصول نیست. ذخیره‌سازی دائمی رکورد، سیستم تنظیمات کامل صدا، موسیقی و افکت‌های نهایی، ده چیدمان کامل بازار، و تست دستگاه در گیت‌های بعدی قرار دارند.
 
