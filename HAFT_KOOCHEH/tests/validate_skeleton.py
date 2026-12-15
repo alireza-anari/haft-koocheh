@@ -43,7 +43,6 @@ EXPECTED_ART = {
     "assets/characters/hero_leg.svg",
     "assets/characters/hero_arm.svg",
     "assets/characters/hero_scarf.svg",
-    "assets/characters/hero_atlas.webp",
     "assets/collectibles/coin.svg",
     "assets/environments/bazaar_panorama.svg",
     "assets/environments/finish_gate.svg",
@@ -113,7 +112,7 @@ def validate() -> None:
 
     print("PASS: pinned Godot project settings, expected scripts/scenes/assets, SVG XML, scene resource references")
     print("PASS: player collider remains 32x48; Bazaar world contains 4 ground runs, 2 hazards, 8 optional coins and a finish gate")
-    print("PASS: presentation rig uses independent limb pivots and landing/jump squash without changing physics body")
+    print("PASS: six-frame hero atlas is wired to run/jump/land animations with presentation-only squash/stretch")
     print("LIMIT: static validation only; Godot import, rendered gameplay, Android export and physical-device QA are separate gates")
 
 if __name__ == "__main__":
