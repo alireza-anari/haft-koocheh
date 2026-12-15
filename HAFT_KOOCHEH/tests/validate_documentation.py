@@ -6,6 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CORE_DOCS = ["GDD.md", "GAMEPLAY_ARCHITECTURE.md", "PLAYER_MOVEMENT_SPEC.md", "ASSET_GUIDE.md", "LEVEL_DESIGN_SPEC.md"]
 
 EXPECTED_SCRIPTS = {
+    "scripts/gameplay/market.gd",
+    "scripts/app/style.gd",
     "scripts/app/main.gd", "scripts/collectibles/coin.gd",
     "scripts/gameplay/prototype_run.gd", "scripts/gameplay/level_controller.gd",
     "scripts/gameplay/bazaar_vertical_slice.gd", "scripts/obstacles/hazard.gd",

@@ -44,7 +44,13 @@ func _run() -> void:
 		guard += 1
 	if not _expect(player.global_position.x >= 470.0, "Player did not reach first jump decision"):
 		return
-	player.request_jump()
+	var press = InputEventScreenTouch.new()
+	press.position = Vector2(640,350)
+	press.pressed = true
+	root.push_input(press,true)
+	var release = press.duplicate()
+	release.pressed = false
+	root.push_input(release,true)
 	await physics_frame
 	if not _expect(player.velocity.y < 0.0, "First fixed jump did not launch"):
 		return
@@ -72,29 +78,44 @@ func _run() -> void:
 		if not _expect(player.velocity.y < 0.0, "Jump failed at challenge x=%s" % checkpoint):
 			return
 
-	# The final hazard follows the third gap closely. Buffer the jump before landing;
-	# the existing PlayerController must consume it on the landing tick.
-	while player.global_position.x < 3180.0 and level.run_state == &"RUNNING" and guard < 1350:
+	var jumps = [3260,4050,4530,4990,5370,5740,6190,6480,6830,7220,7840,8120,8390,8760,9060,9420,9890,10270,10660,10980]
+	for target in jumps:
+		while player.position.x<target and level.run_state==&"RUNNING" and guard<2700:
+			await physics_frame
+			guard+=1
+		if not _expect(player.is_on_floor() and level.run_state==&"RUNNING","Failed before %d"%target):return
+		player.request_jump()
+	while not game.victory_panel.visible and level.run_state==&"RUNNING" and guard<2800:
 		await physics_frame
-		guard += 1
-	if not _expect(level.run_state == &"RUNNING", "Player failed before final hazard"):
-		return
-	player.request_jump()
-	while player.velocity.y >= 0.0 and level.run_state == &"RUNNING" and guard < 1450:
-		await physics_frame
-		guard += 1
-	if not _expect(player.velocity.y < 0.0, "Buffered post-gap jump was not consumed"):
-		return
-
-	var victory_panel: Control = game.get_node("HUD/VictoryPanel")
-	while not victory_panel.visible and level.run_state == &"RUNNING" and guard < 1700:
-		await physics_frame
-		guard += 1
-	if not _expect(victory_panel.visible, "Player could not reach the Bazaar finish gate"):
-		return
-	if not _expect(not game.get_node("HUD/ResultPanel").visible, "Run failed before reaching the finish gate"):
-		return
-
-	print("PASS: full Bazaar stage completed; hero animations, coins, crates, three gaps, two hazards and finish gate verified.")
+		guard+=1
+	if not _expect(game.victory_panel.visible and game._score==240 and not game.result_panel.visible,"Finish or coins missing"):return
+	if not _expect(game.checkpoint==2 and game.bank==160,"Incorrect checkpoint score"): return
+	print("PASS: all 24 coins and finish")
 	game.queue_free()
+	await process_frame
+	await process_frame
+	game = SLICE.instantiate()
+	root.add_child(game)
+	level = game.level
+	level.set_meta("checkpoint",1)
+	game.checkpoint = 1
+	game.bank = 60
+	for tick in 15: await physics_frame
+	game._pause_run()
+	var stopped:float = level.active_player.position.x
+	for tick in 5: await process_frame
+	if not _expect(paused and level.active_player.position.x==stopped,"Pause drift"):return
+	game._resume_run()
+	for tick in 135: await physics_frame
+	if not _expect(game.result_panel.visible and level.failure_reason==&"wall","Expected crate failure"):return
+	game._restart_run()
+	for tick in 9: await physics_frame
+	if not _expect(level.active_player.position.x>=3700 and game._score==60 and not game.result_panel.visible,"Checkpoint retry failed"):return
+	game._pause_run()
+	game._restart_run()
+	for tick in 9: await physics_frame
+	if not _expect(level.active_player.position.x<300 and game._score==0 and not paused,"Full restart failed"):return
+	print("PASS: pause, failure, banked score, checkpoint retry and full restart")
+	game.queue_free()
+	await process_frame
 	quit(0)

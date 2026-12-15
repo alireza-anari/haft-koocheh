@@ -52,7 +52,7 @@ offset_right = 920.0
 offset_bottom = 695.0
 theme_override_colors/font_color = Color(1, 0.92, 0.74, 0.92)
 theme_override_font_sizes/font_size = 18
-text = "برای پرش لمس کن یا Space بزن"
+text = "برای پرش صفحه را لمس کن"
 text_direction = 2
 horizontal_alignment = 1
 
@@ -142,14 +142,14 @@ offset_left = 490.0
 offset_top = 350.0
 offset_right = 790.0
 offset_bottom = 410.0
-text = "TRY AGAIN"
+text = "تلاش دوباره"
 
 [node name="MenuButton" type="Button" parent="HUD/ResultPanel"]
 offset_left = 490.0
 offset_top = 430.0
 offset_right = 790.0
 offset_bottom = 490.0
-text = "MAIN MENU"
+text = "بازگشت به منو"
 
 [node name="VictoryPanel" type="Control" parent="HUD"]
 visible = false
@@ -172,7 +172,7 @@ offset_right = 980.0
 offset_bottom = 245.0
 theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
 theme_override_font_sizes/font_size = 42
-text = "سرنخ نخست پیدا شد"
+text = "به دروازه رسیدی"
 text_direction = 2
 horizontal_alignment = 1
 

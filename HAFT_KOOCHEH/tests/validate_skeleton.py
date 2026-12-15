@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = configparser.ConfigParser(interpolation=None, delimiters=("=",), comment_prefixes=(";", "#"))
 
 EXPECTED_SCRIPTS = {
+    "scripts/gameplay/market.gd",
+    "scripts/app/style.gd",
     "scripts/app/main.gd",
     "scripts/collectibles/coin.gd",
     "scripts/gameplay/prototype_run.gd",
@@ -112,7 +114,7 @@ def validate() -> None:
     assert "signal collected" in coin and "body.is_in_group(\"player\")" in coin
 
     print("PASS: pinned Godot project settings, expected scripts/scenes/assets, SVG XML, scene resource references")
-    print("PASS: player collider remains 32x48; Bazaar world contains 4 ground runs, 2 hazards, 8 optional coins and a finish gate")
+    print("PASS: player collider remains 32x48; Bazaar world starts with 4 authored ground runs, 2 hazards, 8 optional coins and a finish gate")
     print("PASS: six-frame hero atlas is wired to run/jump/land animations with presentation-only squash/stretch")
     print("LIMIT: static validation only; Godot import, rendered gameplay, Android export and physical-device QA are separate gates")
 

@@ -50,6 +50,8 @@ func _process(_delta: float) -> void:
 	if _player == null:
 		return
 	var active: bool = _player.motion_state == 1
+	_sprite.speed_scale = 1.0 if active else 0.0
+	_sprite.rotation = clampf(_player.velocity.y*0.00032,-0.16,0.2) if _airborne else 0.0
 	var grounded: bool = _player.is_on_floor() and active and not _airborne
 	if grounded and not _landing_animation and _sprite.animation != &"run":
 		_sprite.play(&"run")
