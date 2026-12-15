@@ -24,6 +24,7 @@
 - `assets/characters/hero_leg.svg`
 - `assets/characters/hero_arm.svg`
 - `assets/characters/hero_scarf.svg`
+- `assets/characters/hero_atlas.webp`
 - `assets/collectibles/coin.svg`
 - `assets/obstacles/crate.svg`
 - `assets/obstacles/spike_hazard.svg`
