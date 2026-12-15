@@ -46,7 +46,7 @@ func _run() -> void:
 		return
 	player.request_jump()
 	await physics_frame
-	if not _expect(player.velocity.y < 0.0, "Fixed jump request did not launch the player"):
+	if not _expect(player.velocity.y < 0.0, "First fixed jump did not launch"):
 		return
 
 	var score_label: Label = game.get_node("HUD/ScoreLabel")
@@ -58,24 +58,43 @@ func _run() -> void:
 	if not _expect(level.run_state == &"RUNNING", "Player failed before clearing the first crate"):
 		return
 
-	while player.global_position.x < 820.0 and level.run_state == &"RUNNING" and guard < 520:
+	var grounded_jumps := [820.0, 1630.0, 1920.0, 2240.0, 2970.0]
+	for checkpoint: float in grounded_jumps:
+		while player.global_position.x < checkpoint and level.run_state == &"RUNNING" and guard < 1250:
+			await physics_frame
+			guard += 1
+		if not _expect(level.run_state == &"RUNNING", "Player failed before challenge at x=%s" % checkpoint):
+			return
+		if not _expect(player.is_on_floor(), "Expected a grounded jump decision at x=%s" % checkpoint):
+			return
+		player.request_jump()
+		await physics_frame
+		if not _expect(player.velocity.y < 0.0, "Jump failed at challenge x=%s" % checkpoint):
+			return
+
+	# The final hazard follows the third gap closely. Buffer the jump before landing;
+	# the existing PlayerController must consume it on the landing tick.
+	while player.global_position.x < 3180.0 and level.run_state == &"RUNNING" and guard < 1350:
 		await physics_frame
 		guard += 1
-	if not _expect(level.run_state == &"RUNNING", "Player did not survive the first crate sequence"):
+	if not _expect(level.run_state == &"RUNNING", "Player failed before final hazard"):
 		return
 	player.request_jump()
-	await physics_frame
-	if not _expect(player.velocity.y < 0.0, "Gap jump did not launch"):
-		return
-
-	while player.global_position.x < 1100.0 and level.run_state == &"RUNNING" and guard < 700:
+	while player.velocity.y >= 0.0 and level.run_state == &"RUNNING" and guard < 1450:
 		await physics_frame
 		guard += 1
-	if not _expect(level.run_state == &"RUNNING", "Player failed while crossing the first gap"):
-		return
-	if not _expect(player.is_on_floor(), "Player did not land on the second market platform"):
+	if not _expect(player.velocity.y < 0.0, "Buffered post-gap jump was not consumed"):
 		return
 
-	print("PASS: Bazaar starts; hero animations load; two coins collect; crate and first gap are traversable.")
+	var victory_panel: Control = game.get_node("HUD/VictoryPanel")
+	while not victory_panel.visible and level.run_state == &"RUNNING" and guard < 1700:
+		await physics_frame
+		guard += 1
+	if not _expect(victory_panel.visible, "Player could not reach the Bazaar finish gate"):
+		return
+	if not _expect(not game.get_node("HUD/ResultPanel").visible, "Run failed before reaching the finish gate"):
+		return
+
+	print("PASS: full Bazaar stage completed; hero animations, coins, crates, three gaps, two hazards and finish gate verified.")
 	game.queue_free()
 	quit(0)
