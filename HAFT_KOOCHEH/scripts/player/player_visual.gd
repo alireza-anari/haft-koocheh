@@ -21,7 +21,7 @@ var _squash_tween: Tween
 func _ready() -> void:
 	_player = get_parent() as CharacterBody2D
 	_scarf = _make_sprite(SCARF, Vector2(-29.0, -126.0), Vector2(0.66, 0.66))
-	_rear_leg = _make_limb(LEG, Vector2(-9.0, -55.0), 0.68, Vector2(0.0, 38.0))
+	_rear_leg = _make_limb(LEG, Vector2(-9.0, -55.0), 0.68, Vector2(0.0, 24.0))
 	_rear_arm = _make_limb(ARM, Vector2(-21.0, -119.0), 0.62, Vector2(0.0, 30.0))
 	_torso = _make_sprite(TORSO, Vector2(0.0, -108.0), Vector2(0.72, 0.72))
 	_front_leg = _make_limb(LEG, Vector2(9.0, -55.0), 0.68, Vector2(0.0, 38.0))
