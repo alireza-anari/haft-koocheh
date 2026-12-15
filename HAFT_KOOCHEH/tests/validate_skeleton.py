@@ -101,6 +101,7 @@ def validate() -> None:
     assert world.count('instance=ExtResource("3_coin")') == 8
     assert world.count('instance=ExtResource("2_hazard")') == 2
     assert all(f'name="Ground0{i}"' in world for i in range(1, 5))
+    assert all(f'name="Gap0{i}Void"' in world for i in range(1, 4))
     assert 'name="Finish"' in world
     assert 'size = Vector2(1000, 80)' in world
 
