@@ -91,7 +91,7 @@ def validate() -> None:
             assert (ROOT / resource).is_file(), (scene, resource)
 
     main = (ROOT / "scenes/app/main.tscn").read_text(encoding="utf-8")
-    assert 'text = "HAFT KOOCHEH"' in main and 'name="PlayButton"' in main
+    assert 'text = "هفت‌کوچه"' in main and 'name="PlayButton"' in main
     player = (ROOT / "scenes/player/player.tscn").read_text(encoding="utf-8")
     assert 'type="CharacterBody2D"' in player and 'type="RectangleShape2D"' in player
     assert 'size = Vector2(32, 48)' in player and 'name="VisualRig"' in player
