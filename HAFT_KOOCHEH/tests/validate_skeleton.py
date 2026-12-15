@@ -66,7 +66,8 @@ def validate() -> None:
         for key, value in values.items():
             assert CONFIG[section][key] == value, (section, key, CONFIG[section][key])
 
-    actual_code = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file() and p.suffix in {".gd", ".py"} and not {".git", ".godot", "__pycache__"}.intersection(p.relative_to(ROOT).parts)}\n    assert actual_code == EXPECTED_SCRIPTS
+    actual_code = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file() and p.suffix in {".gd", ".py"} and not {".git", ".godot", "__pycache__"}.intersection(p.relative_to(ROOT).parts)}
+    assert actual_code == EXPECTED_SCRIPTS
     assert rel_files("scenes", ".tscn") == EXPECTED_SCENES
     assert rel_files("assets", ".svg") == EXPECTED_ART
     assert not any(p.is_file() and p.suffix in {".tres", ".cs", ".csproj"} for p in ROOT.rglob("*"))
