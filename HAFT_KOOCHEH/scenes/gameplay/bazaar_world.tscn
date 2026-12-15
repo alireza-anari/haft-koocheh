@@ -125,7 +125,7 @@ scale = Vector2(0.78, 0.78)
 [node name="Hazard01" parent="." instance=ExtResource("2_hazard")]
 position = Vector2(1710, 576)
 [node name="Hazard02" parent="." instance=ExtResource("2_hazard")]
-position = Vector2(3270, 576)
+position = Vector2(3300, 576)
 hazard_id = &"bazaar_spikes_02"
 
 [node name="Coin01" parent="." instance=ExtResource("3_coin")]
