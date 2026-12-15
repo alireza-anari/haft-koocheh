@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/obstacles/market_hazard.tscn" id="2_hazard"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/environments/bazaar_panorama.svg" id="4_bg"]
 [ext_resource type="Texture2D" path="res://assets/obstacles/crate.svg" id="5_crate"]
 [ext_resource type="Texture2D" path="res://assets/environments/finish_gate.svg" id="6_gate"]
+[ext_resource type="Texture2D" path="res://assets/obstacles/spike_hazard.svg" id="7_spikes"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1000, 80)
@@ -33,6 +34,43 @@ texture = ExtResource("4_bg")
 position = Vector2(4480, 360)
 texture = ExtResource("4_bg")
 flip_h = true
+
+
+[node name="Gap01Void" type="Polygon2D" parent="."]
+position = Vector2(850, 600)
+z_index = 1
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 120, 0, 120)
+color = Color(0.025, 0.045, 0.075, 1)
+
+[node name="Gap01Spikes" type="Sprite2D" parent="."]
+position = Vector2(900, 680)
+z_index = 2
+texture = ExtResource("7_spikes")
+scale = Vector2(0.62, 0.62)
+
+[node name="Gap02Void" type="Polygon2D" parent="."]
+position = Vector2(1950, 600)
+z_index = 1
+polygon = PackedVector2Array(0, 0, 50, 0, 50, 120, 0, 120)
+color = Color(0.025, 0.045, 0.075, 1)
+
+[node name="Gap02Spikes" type="Sprite2D" parent="."]
+position = Vector2(1975, 680)
+z_index = 2
+texture = ExtResource("7_spikes")
+scale = Vector2(0.42, 0.62)
+
+[node name="Gap03Void" type="Polygon2D" parent="."]
+position = Vector2(3000, 600)
+z_index = 1
+polygon = PackedVector2Array(0, 0, 100, 0, 100, 120, 0, 120)
+color = Color(0.025, 0.045, 0.075, 1)
+
+[node name="Gap03Spikes" type="Sprite2D" parent="."]
+position = Vector2(3050, 680)
+z_index = 2
+texture = ExtResource("7_spikes")
+scale = Vector2(0.62, 0.62)
 
 [node name="Ground01" type="StaticBody2D" parent="."]
 position = Vector2(350, 640)
