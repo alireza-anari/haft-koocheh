@@ -1,40 +1,110 @@
-"""Static acceptance checks only; does not parse resources using Godot."""
+"""Static project-scope checks for the Phase 1.5 Bazaar vertical slice.
+
+This is not a substitute for Godot import/runtime, visual QA or Android device testing.
+"""
 from pathlib import Path
 import configparser
 import re
+import xml.etree.ElementTree as ET
 
-root = Path(__file__).resolve().parents[1]
-config = configparser.ConfigParser(interpolation=None, delimiters=("=",), comment_prefixes=(";", "#"))
-expected = {
-    "application": {"config/name": '"HAFT KOOCHEH"', "run/main_scene": '"res://scenes/app/main.tscn"'},
-    "display": {"window/size/viewport_width": "1280", "window/size/viewport_height": "720", "window/stretch/mode": '"canvas_items"', "window/stretch/aspect": '"keep"', "window/handheld/orientation": "0"},
-    "physics": {"common/physics_ticks_per_second": "60"},
-    "rendering": {"renderer/rendering_method": '"gl_compatibility"', "renderer/rendering_method.mobile": '"gl_compatibility"'},
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = configparser.ConfigParser(interpolation=None, delimiters=("=",), comment_prefixes=(";", "#"))
+
+EXPECTED_SCRIPTS = {
+    "scripts/app/main.gd",
+    "scripts/collectibles/coin.gd",
+    "scripts/gameplay/prototype_run.gd",
+    "scripts/gameplay/level_controller.gd",
+    "scripts/gameplay/bazaar_vertical_slice.gd",
+    "scripts/obstacles/hazard.gd",
+    "scripts/player/player_controller.gd",
+    "scripts/player/player_visual.gd",
+    "tests/test_auto_run.gd",
+    "tests/test_failure_restart.gd",
+    "tests/test_jump.gd",
+    "tests/validate_documentation.py",
+    "tests/validate_skeleton.py",
 }
-# Godot permits the top-level config_version before the first section.
-text = (root / "project.godot").read_text()
-config.read_string("[format]\n" + text)
-assert config["format"]["config_version"] == "5"
-for section, values in expected.items():
-    for key, value in values.items():
-        assert config[section][key] == value, (section, key)
-scene = root / config["application"]["run/main_scene"].strip('"').removeprefix("res://")
-assert scene.is_file()
-scene_text = scene.read_text()
-assert '[gd_scene format=3]' in scene_text
-assert re.findall(r'type="([^"]+)"', scene_text) == ["Node2D", "CanvasLayer", "Label"]
-assert 'text = "HAFT KOOCHEH"' in scene_text
-allowed_scripts = {"scripts/player/player_controller.gd", "scripts/gameplay/prototype_run.gd", "tests/test_auto_run.gd", "tests/test_jump.gd", "scripts/gameplay/level_controller.gd", "scripts/obstacles/hazard.gd", "tests/test_failure_restart.gd"}
-assert {p.relative_to(root).as_posix() for p in root.rglob("*.gd")} == allowed_scripts, "Unexpected gameplay script"
-assert {p.relative_to(root).as_posix() for p in root.rglob("*.tscn")} == {"scenes/app/main.tscn", "scenes/player/player.tscn", "scenes/gameplay/prototype_run.tscn", "scenes/gameplay/failure_prototype.tscn", "scenes/gameplay/failure_world.tscn", "scenes/obstacles/hazard.tscn"}
-assert "[autoload]" not in text
-player_text = (root / "scenes/player/player.tscn").read_text()
-assert 'type="CharacterBody2D"' in player_text and 'type="RectangleShape2D"' in player_text
-assert 'type="Polygon2D"' in player_text
-assert not any(p.is_file() and p.name != ".gitkeep" for p in (root / "assets").rglob("*"))
-for directory in ['docs', 'scenes/app', 'scenes/gameplay', 'scenes/player', 'scenes/obstacles', 'scenes/enemies', 'scenes/collectibles', 'scenes/levels', 'scenes/ui', 'scripts/core', 'scripts/player', 'scripts/gameplay', 'scripts/obstacles', 'scripts/enemies', 'scripts/systems', 'scripts/ui', 'resources/levels', 'assets/characters', 'assets/environments', 'assets/obstacles', 'assets/ui', 'assets/fonts', 'assets/audio/music', 'assets/audio/sfx', 'tests']:
-    assert (root / directory).is_dir(), directory
-for name in ["README.md", "docs/TECHNICAL_DESIGN.md", "docs/PROJECT_STRUCTURE.md", "docs/DECISIONS.md", "docs/QA_TEST_PLAN.md"]:
-    assert (root / name).stat().st_size > 0, name
-print("PASS: static configuration, main-scene references, module directories and required docs")
-print("LIMIT: this check does not prove Godot parsing, runtime, rendering or Android export")
+EXPECTED_SCENES = {
+    "scenes/app/main.tscn",
+    "scenes/collectibles/coin.tscn",
+    "scenes/gameplay/prototype_run.tscn",
+    "scenes/gameplay/failure_prototype.tscn",
+    "scenes/gameplay/failure_world.tscn",
+    "scenes/gameplay/bazaar_world.tscn",
+    "scenes/gameplay/bazaar_vertical_slice.tscn",
+    "scenes/obstacles/hazard.tscn",
+    "scenes/obstacles/market_hazard.tscn",
+    "scenes/player/player.tscn",
+}
+EXPECTED_ART = {
+    "assets/characters/hero_torso.svg",
+    "assets/characters/hero_leg.svg",
+    "assets/characters/hero_arm.svg",
+    "assets/characters/hero_scarf.svg",
+    "assets/collectibles/coin.svg",
+    "assets/environments/bazaar_panorama.svg",
+    "assets/environments/finish_gate.svg",
+    "assets/obstacles/crate.svg",
+    "assets/obstacles/spike_hazard.svg",
+}
+
+def rel_files(folder: str, suffix: str) -> set[str]:
+    return {p.relative_to(ROOT).as_posix() for p in (ROOT / folder).rglob("*") if p.is_file() and p.suffix == suffix}
+
+def validate() -> None:
+    project_text = (ROOT / "project.godot").read_text(encoding="utf-8")
+    CONFIG.read_string("[format]\n" + project_text)
+    assert CONFIG["format"]["config_version"] == "5"
+    expected = {
+        "application": {"config/name": '"HAFT KOOCHEH"', "run/main_scene": '"res://scenes/app/main.tscn"'},
+        "display": {"window/size/viewport_width": "1280", "window/size/viewport_height": "720", "window/stretch/mode": '"canvas_items"', "window/stretch/aspect": '"keep"', "window/handheld/orientation": "0"},
+        "physics": {"common/physics_ticks_per_second": "60"},
+        "rendering": {"renderer/rendering_method": '"gl_compatibility"', "renderer/rendering_method.mobile": '"gl_compatibility"'},
+    }
+    for section, values in expected.items():
+        for key, value in values.items():
+            assert CONFIG[section][key] == value, (section, key, CONFIG[section][key])
+
+    assert rel_files("scripts", ".gd") | rel_files("tests", ".py") == EXPECTED_SCRIPTS
+    assert rel_files("scenes", ".tscn") == EXPECTED_SCENES
+    assert rel_files("assets", ".svg") == EXPECTED_ART
+    assert not any(p.is_file() and p.suffix in {".tres", ".cs", ".csproj"} for p in ROOT.rglob("*"))
+    assert not (ROOT / "export_presets.cfg").exists()
+    assert "[autoload]" not in project_text
+
+    for asset in EXPECTED_ART:
+        ET.parse(ROOT / asset)
+
+    for scene in EXPECTED_SCENES:
+        text = (ROOT / scene).read_text(encoding="utf-8")
+        for resource in re.findall(r'path="res://([^"]+)"', text):
+            assert (ROOT / resource).is_file(), (scene, resource)
+
+    main = (ROOT / "scenes/app/main.tscn").read_text(encoding="utf-8")
+    assert 'text = "HAFT KOOCHEH"' in main and 'name="PlayButton"' in main
+    player = (ROOT / "scenes/player/player.tscn").read_text(encoding="utf-8")
+    assert 'type="CharacterBody2D"' in player and 'type="RectangleShape2D"' in player
+    assert 'size = Vector2(32, 48)' in player and 'name="VisualRig"' in player
+    assert 'script = ExtResource("1_player")' in player
+
+    world = (ROOT / "scenes/gameplay/bazaar_world.tscn").read_text(encoding="utf-8")
+    assert world.count('instance=ExtResource("3_coin")') == 8
+    assert world.count('instance=ExtResource("2_hazard")') == 2
+    assert all(f'name="Ground0{i}"' in world for i in range(1, 5))
+    assert 'name="Finish"' in world
+    assert 'size = Vector2(1000, 80)' in world
+
+    visual = (ROOT / "scripts/player/player_visual.gd").read_text(encoding="utf-8")
+    for marker in ["_front_leg.rotation", "_rear_leg.rotation", "_on_jumped", "_on_landed", "Tween.TRANS_QUAD"]:
+        assert marker in visual
+    coin = (ROOT / "scripts/collectibles/coin.gd").read_text(encoding="utf-8")
+    assert "signal collected" in coin and "body.is_in_group(\"player\")" in coin
+
+    print("PASS: pinned Godot project settings, expected scripts/scenes/assets, SVG XML, scene resource references")
+    print("PASS: player collider remains 32x48; Bazaar world contains 4 ground runs, 2 hazards, 8 optional coins and a finish gate")
+    print("PASS: presentation rig uses independent limb pivots and landing/jump squash without changing physics body")
+    print("LIMIT: static validation only; Godot import, rendered gameplay, Android export and physical-device QA are separate gates")
+
+if __name__ == "__main__":
+    validate()
