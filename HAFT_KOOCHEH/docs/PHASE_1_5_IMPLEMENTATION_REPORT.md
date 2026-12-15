@@ -1,0 +1,70 @@
+# گزارش پیاده‌سازی — مرحله ۱.۵ هفت‌کوچه
+
+وضعیت: **Vertical Slice یکپارچه در مخزن ثبت شده؛ تأیید Godot و Android هنوز Pending است.**
+شاخه: `phase-1.5-art-direction-gameplay`
+مبنای شاخه: نسخه canonical مرحله ۱.۳ از `main`
+مرجع طراحی: [سند Art Direction و Vertical Slice](PHASE_1_5_ART_DIRECTION_GAMEPLAY_BRIEF.md)
+
+## ۱. دامنه‌ای که اکنون در سورس وجود دارد
+
+- منوی شروع جدید با هویت بصری بازار هزاررنگ و متن فارسی.
+- پس‌زمینه SVG با معماری، کاشی‌کاری، طاق‌ها، غرفه‌ها، قالی‌های آویخته، فانوس و کف بازار.
+- ریگ دوبعدی شخصیت با اجزای مستقل تنه، دست، پا و شال؛ انیمیشن حرکت از pivotهای مستقل و بازخورد squash/stretch برای پرش و فرود.
+- صحنه واقعی بازار با چهار قطعه زمین، دو مانع صندوقی، دو خطر تیغه‌ای، هشت سکه اختیاری و دروازه پایان.
+- HUD فارسی برای سکه و امتیاز، مکث، تلاش مجدد، شکست و پایان مرحله.
+- اتصال صحنه Vertical Slice به PlayerController و LevelController موجود؛ کد فیزیک/برخورد canonical بازنویسی نشده است.
+- گردش ساخت CI به‌روزرسانی شده تا APK گیم‌پلی از صحنه بازار ساخته شود؛ APK عنوان همچنان از منوی اصلی ساخته می‌شود.
+
+## ۲. فایل‌های اصلی افزوده‌شده
+
+- `assets/environments/bazaar_panorama.svg`
+- `assets/environments/finish_gate.svg`
+- `assets/characters/hero_torso.svg`
+- `assets/characters/hero_leg.svg`
+- `assets/characters/hero_arm.svg`
+- `assets/characters/hero_scarf.svg`
+- `assets/collectibles/coin.svg`
+- `assets/obstacles/crate.svg`
+- `assets/obstacles/spike_hazard.svg`
+- `scenes/gameplay/bazaar_world.tscn`
+- `scenes/gameplay/bazaar_vertical_slice.tscn`
+- `scripts/player/player_visual.gd`
+- `scripts/collectibles/coin.gd`
+- `scripts/gameplay/bazaar_vertical_slice.gd`
+
+## ۳. قراردادهای حفظ‌شده
+
+- Godot 4.7.2 Standard و Compatibility renderer.
+- 1280×720، افقی، فیزیک 60 Hz.
+- سرعت دویدن، گرانش، سرعت پرش، Coyote Time و Jump Buffer مطابق سند حرکت.
+- collider بازیکن همچنان 32×48 است؛ rig هنری collider را تغییر نمی‌دهد.
+- کنترل اصلی فقط auto-run و پرش یک‌لمسی/Space است.
+- هیچ Double Jump، Slide، Combat، Boss Fight، Shield یا افزایش سرعت پنهان وارد نشده است.
+- Hazard، شکست، Restart و attempt lifecycle همچنان در LevelController canonical قرار دارند.
+
+## ۴. بررسی‌هایی که انجام شده‌اند
+
+- درخت canonical مخزن و اسناد طراحی بررسی شد.
+- شاخه مستقل مرحله ۱.۵ ایجاد شد.
+- فایل‌های Asset، Scene، Script و Validator در همان شاخه commit شدند.
+- مسیرهای Resource در Sceneها و inventory مورد انتظار به Validator اضافه شدند.
+- workflow اندروید طوری تغییر کرد که صحنه `bazaar_vertical_slice.tscn` را به‌عنوان APK گیم‌پلی انتخاب کند.
+
+## ۵. مواردی که هنوز PASS اعلام نمی‌شوند
+
+| Gate | وضعیت |
+|---|---|
+| بررسی ایستای سورس | منتظر اجرای CI |
+| Import و Parse واقعی Godot 4.7.2 | Pending |
+| اجرای headless و graphical | Pending |
+| بازبینی واقعی ترکیب و خوانایی تصویر | Pending |
+| بررسی کامل پرش‌ها و برخوردهای مرحله | Pending |
+| Export و امضای APK | Pending |
+| نصب و تست روی Samsung A16 | Pending |
+| اندازه‌گیری FPS، memory و input latency روی دستگاه | Pending |
+
+## ۶. محدودیت نسخه فعلی
+
+این یک Vertical Slice برای اثبات اتصال Art، Player، موانع، سکه، HUD و پایان مرحله است؛ هنوز نسخه نهایی محصول نیست. ذخیره‌سازی دائمی رکورد، سیستم تنظیمات کامل صدا، موسیقی و افکت‌های نهایی، ده چیدمان کامل بازار، و تست دستگاه در گیت‌های بعدی قرار دارند.
+
+**قانون گزارش‌دهی:** وجود فایل یا commit به‌تنهایی اثبات اجرای صحیح نیست. تا زمان موفقیت Godot import، اجرای بازی، خروجی APK و تست فیزیکی، هیچ‌یک از این موارد PASS محسوب نمی‌شوند.
