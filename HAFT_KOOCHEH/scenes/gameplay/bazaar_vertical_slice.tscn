@@ -1,0 +1,187 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level_controller.gd" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/bazaar_world.tscn" id="2_world"]
+[ext_resource type="Script" path="res://scripts/gameplay/bazaar_vertical_slice.gd" id="3_shell"]
+
+[node name="BazaarVerticalSlice" type="Node2D"]
+script = ExtResource("3_shell")
+
+[node name="Level" type="Node2D" parent="."]
+script = ExtResource("1_level_script")
+world_scene = ExtResource("2_world")
+kill_y = 1000.0
+auto_start = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="AreaLabel" type="Label" parent="HUD"]
+offset_left = 34.0
+offset_top = 24.0
+offset_right = 560.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 22
+text = "BAZAAR OF SEVEN COLOURS  /  01"
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+offset_left = 34.0
+offset_top = 66.0
+offset_right = 430.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.9, 0.96, 0.91, 1)
+theme_override_font_sizes/font_size = 18
+text = "COINS  00   •   SCORE  0000"
+
+[node name="PauseButton" type="Button" parent="HUD"]
+offset_left = 1110.0
+offset_top = 24.0
+offset_right = 1240.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 18
+text = "PAUSE"
+
+[node name="HintLabel" type="Label" parent="HUD"]
+offset_left = 360.0
+offset_top = 654.0
+offset_right = 920.0
+offset_bottom = 695.0
+theme_override_colors/font_color = Color(1, 0.92, 0.74, 0.92)
+theme_override_font_sizes/font_size = 18
+text = "TAP / SPACE TO JUMP"
+horizontal_alignment = 1
+
+[node name="PausePanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="HUD/PausePanel"]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.02, 0.035, 0.075, 0.78)
+
+[node name="Title" type="Label" parent="HUD/PausePanel"]
+offset_left = 400.0
+offset_top = 170.0
+offset_right = 880.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PausePanel"]
+offset_left = 490.0
+offset_top = 285.0
+offset_right = 790.0
+offset_bottom = 345.0
+text = "RESUME"
+
+[node name="RetryButton" type="Button" parent="HUD/PausePanel"]
+offset_left = 490.0
+offset_top = 365.0
+offset_right = 790.0
+offset_bottom = 425.0
+text = "RESTART RUN"
+
+[node name="MenuButton" type="Button" parent="HUD/PausePanel"]
+offset_left = 490.0
+offset_top = 445.0
+offset_right = 790.0
+offset_bottom = 505.0
+text = "MAIN MENU"
+
+[node name="ResultPanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="HUD/ResultPanel"]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.06, 0.025, 0.045, 0.82)
+
+[node name="Title" type="Label" parent="HUD/ResultPanel"]
+offset_left = 330.0
+offset_top = 180.0
+offset_right = 950.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(1, 0.83, 0.65, 1)
+theme_override_font_sizes/font_size = 42
+text = "RUN OVER"
+horizontal_alignment = 1
+
+[node name="ReasonLabel" type="Label" parent="HUD/ResultPanel"]
+offset_left = 300.0
+offset_top = 255.0
+offset_right = 980.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.9, 0.91, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "A market trap caught you."
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="HUD/ResultPanel"]
+offset_left = 490.0
+offset_top = 350.0
+offset_right = 790.0
+offset_bottom = 410.0
+text = "TRY AGAIN"
+
+[node name="MenuButton" type="Button" parent="HUD/ResultPanel"]
+offset_left = 490.0
+offset_top = 430.0
+offset_right = 790.0
+offset_bottom = 490.0
+text = "MAIN MENU"
+
+[node name="VictoryPanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="HUD/VictoryPanel"]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.025, 0.07, 0.09, 0.84)
+
+[node name="Title" type="Label" parent="HUD/VictoryPanel"]
+offset_left = 300.0
+offset_top = 175.0
+offset_right = 980.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
+theme_override_font_sizes/font_size = 42
+text = "THE FIRST CLUE IS FOUND"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HUD/VictoryPanel"]
+offset_left = 400.0
+offset_top = 265.0
+offset_right = 880.0
+offset_bottom = 315.0
+theme_override_colors/font_color = Color(0.85, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 22
+text = "FINAL SCORE   0000"
+horizontal_alignment = 1
+
+[node name="MenuButton" type="Button" parent="HUD/VictoryPanel"]
+offset_left = 490.0
+offset_top = 390.0
+offset_right = 790.0
+offset_bottom = 450.0
+text = "RETURN TO MENU"
