@@ -11,7 +11,7 @@ EXPECTED_SCRIPTS = {
     "scripts/gameplay/bazaar_vertical_slice.gd", "scripts/obstacles/hazard.gd",
     "scripts/player/player_controller.gd", "scripts/player/player_visual.gd",
     "tests/test_auto_run.gd", "tests/test_failure_restart.gd", "tests/test_jump.gd",
-    "tests/validate_documentation.py", "tests/validate_skeleton.py",
+    "tests/test_bazaar_vertical_slice.gd", "tests/validate_documentation.py", "tests/validate_skeleton.py",
 }
 EXPECTED_SCENES = {
     "scenes/app/main.tscn", "scenes/collectibles/coin.tscn",
