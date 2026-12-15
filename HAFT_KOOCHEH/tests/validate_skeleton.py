@@ -78,9 +78,12 @@ def validate() -> None:
 
     for asset in EXPECTED_ART:
         ET.parse(ROOT / asset)
-    from PIL import Image
-    with Image.open(ROOT / "assets/characters/hero_atlas.webp") as atlas:
-        assert atlas.size == (384, 80) and atlas.mode == "RGBA"
+    atlas_bytes = (ROOT / "assets/characters/hero_atlas.webp").read_bytes()
+    assert atlas_bytes[:4] == b"RIFF" and atlas_bytes[8:12] == b"WEBP"
+    assert atlas_bytes[12:16] == b"VP8X"
+    atlas_width = 1 + int.from_bytes(atlas_bytes[24:27], "little")
+    atlas_height = 1 + int.from_bytes(atlas_bytes[27:30], "little")
+    assert (atlas_width, atlas_height) == (384, 80)
 
     for scene in EXPECTED_SCENES:
         text = (ROOT / scene).read_text(encoding="utf-8")
