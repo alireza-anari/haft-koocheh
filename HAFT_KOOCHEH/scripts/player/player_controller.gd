@@ -87,6 +87,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_space_edge = false
 			request_jump()
 	elif event is InputEventScreenTouch and event.pressed:
+		if has_meta("pause_rect") and get_meta("pause_rect").has_point(event.position): return
 		if event.index == _primary_touch and event.index == _touch_press_edge:
 			_touch_press_edge = -1
 			request_jump()
@@ -141,3 +142,12 @@ func _physics_process(delta: float) -> void:
 		if outside and not _outside_bounds:
 			out_of_bounds.emit()
 		_outside_bounds = outside
+
+func clear_input():
+	_touches_down.clear()
+	_primary_touch = -1
+	_touch_press_edge = -1
+	_space_edge = false
+	_space_down = false
+	_buffer_until = -INF
+	_landing_request_latched = false

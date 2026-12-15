@@ -135,6 +135,7 @@ jobs:
         run: |
           set -euo pipefail
           "$GODOT_BIN" --headless --editor --path "$PROJECT_DIR" --quit
+          "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script res://tests/test_bazaar_vertical_slice.gd
           "$GODOT_BIN" --headless --path "$PROJECT_DIR" --quit-after 3
 
       - name: Export title and playable prototype Debug APKs
@@ -162,7 +163,10 @@ jobs:
           PY
           "$GODOT_BIN" --headless --editor --path "$ANDROID_PROJECT_DIR" --quit
 
-          if [[ -f "$ANDROID_PROJECT_DIR/scenes/gameplay/coin_score_prototype.tscn" ]]; then
+          if [[ -f "$ANDROID_PROJECT_DIR/scenes/gameplay/bazaar_vertical_slice.tscn" ]]; then
+            PROTOTYPE_SCENE="res://scenes/gameplay/bazaar_vertical_slice.tscn"
+            PROTOTYPE_KIND="phase_1_5_bazaar"
+          elif [[ -f "$ANDROID_PROJECT_DIR/scenes/gameplay/coin_score_prototype.tscn" ]]; then
             PROTOTYPE_SCENE="res://scenes/gameplay/coin_score_prototype.tscn"
             PROTOTYPE_KIND="coin_score"
           elif [[ -f "$ANDROID_PROJECT_DIR/scenes/gameplay/failure_prototype.tscn" ]]; then
