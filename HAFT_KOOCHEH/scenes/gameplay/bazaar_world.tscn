@@ -69,6 +69,7 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Crate01"]
 shape = SubResource("CrateShape")
 [node name="Visual" type="Sprite2D" parent="Crate01"]
+position = Vector2(0, -8)
 texture = ExtResource("5_crate")
 scale = Vector2(0.78, 0.78)
 
@@ -79,6 +80,7 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Crate02"]
 shape = SubResource("CrateShape")
 [node name="Visual" type="Sprite2D" parent="Crate02"]
+position = Vector2(0, -8)
 texture = ExtResource("5_crate")
 scale = Vector2(0.78, 0.78)
 
@@ -121,7 +123,6 @@ collision_mask = 2
 shape = SubResource("FinishShape")
 [node name="Visual" type="Sprite2D" parent="Finish"]
 texture = ExtResource("6_gate")
-position = Vector2(0, -40)
 scale = Vector2(0.78, 0.78)
 
 [node name="Start" type="Marker2D" parent="."]
