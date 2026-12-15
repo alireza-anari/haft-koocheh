@@ -19,6 +19,7 @@ EXPECTED_SCRIPTS = {
     "scripts/obstacles/hazard.gd",
     "scripts/player/player_controller.gd",
     "scripts/player/player_visual.gd",
+    "tests/test_bazaar_vertical_slice.gd",
     "tests/test_auto_run.gd",
     "tests/test_failure_restart.gd",
     "tests/test_jump.gd",
