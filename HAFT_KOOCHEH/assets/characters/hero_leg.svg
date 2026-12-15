@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="116" viewBox="0 0 72 116">
+<defs><linearGradient id="trouser" x2="1" y2="1"><stop stop-color="#4a3d3a"/><stop offset="1" stop-color="#171f2c"/></linearGradient><linearGradient id="boot" x2="0" y2="1"><stop stop-color="#b77b4a"/><stop offset="1" stop-color="#573b31"/></linearGradient></defs>
+<path d="M15 4Q35 -1 55 9L50 51Q45 70 48 83L34 96L12 87L18 60L8 27Z" fill="url(#trouser)" stroke="#201d28" stroke-width="4"/>
+<path d="M16 8Q31 14 53 10L47 36Q30 42 13 31Z" fill="#5c4b42" opacity=".6"/>
+<path d="M18 75Q31 82 49 75L47 93L29 104L7 101Q0 97 7 88Z" fill="url(#boot)" stroke="#392c2b" stroke-width="4"/>
+<path d="M9 96Q27 103 47 93" fill="none" stroke="#e0b77a" stroke-width="3"/>
+<path d="M17 86L33 91M19 93L35 97" stroke="#d7a36a" stroke-width="2"/>
+</svg>
