@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="180" viewBox="0 0 160 180">
+<defs><linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f7d1a2"/><stop offset="1" stop-color="#bd7956"/></linearGradient><linearGradient id="vest" x2="1" y2="1"><stop stop-color="#1b9b91"/><stop offset=".55" stop-color="#075c68"/><stop offset="1" stop-color="#08334d"/></linearGradient><linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#fff0d4"/><stop offset="1" stop-color="#cba982"/></linearGradient></defs>
+<!-- neck and face -->
+<path d="M62 64L61 83Q79 97 98 82L95 58Z" fill="url(#skin)"/>
+<path d="M37 34Q38 3 81 7Q122 9 123 48Q122 82 92 92Q61 91 43 67Z" fill="#1d1b25"/>
+<path d="M44 38Q45 13 83 14Q115 14 116 47Q117 76 91 83Q63 83 48 61Z" fill="url(#skin)"/>
+<path d="M48 42Q45 13 81 10Q116 9 124 35Q107 27 91 30Q71 24 48 42Z" fill="#211e27"/>
+<path d="M51 25Q69 4 104 15L118 29Q88 21 68 33Z" fill="#b46f45"/>
+<path d="M47 25Q76 1 112 18L121 30Q82 20 55 38Z" fill="#d49b5c" stroke="#edc58b" stroke-width="4"/>
+<path d="M57 18Q82 8 108 21" fill="none" stroke="#f3d9a6" stroke-width="3"/>
+<path d="M61 49Q70 43 78 49" stroke="#3a2a29" stroke-width="4" fill="none"/><ellipse cx="70" cy="52" rx="4" ry="5" fill="#201e29"/>
+<path d="M91 50Q101 44 108 49" stroke="#3a2a29" stroke-width="4" fill="none"/><ellipse cx="100" cy="52" rx="4" ry="5" fill="#201e29"/>
+<path d="M79 67Q91 76 103 66" fill="none" stroke="#8f4d42" stroke-width="3" stroke-linecap="round"/>
+<!-- shirt -->
+<path d="M48 86L27 98Q16 112 24 148L38 172H127L139 146Q143 111 126 97L103 85Q79 100 48 86Z" fill="url(#cloth)" stroke="#714b42" stroke-width="3"/>
+<!-- vest -->
+<path d="M48 87L63 92L79 112L96 92L111 86L126 102L119 169H39L33 103Z" fill="url(#vest)" stroke="#d5a35f" stroke-width="4"/>
+<path d="M63 92L79 113L96 92L88 168H72Z" fill="#0b4a5a" stroke="#d5a35f" stroke-width="3"/>
+<path d="M47 112L60 118M111 112L99 118" stroke="#e4bc7d" stroke-width="4"/>
+<path d="M50 135H65M95 135H110" stroke="#d8b274" stroke-width="3"/>
+<circle cx="65" cy="124" r="3" fill="#f3d69b"/><circle cx="99" cy="124" r="3" fill="#f3d69b"/>
+<path d="M80 114V162" stroke="#e3c18a" stroke-width="3"/>
+<!-- belt and pouch -->
+<path d="M37 154Q80 166 123 154L121 169Q78 180 39 168Z" fill="#7d4935" stroke="#e1b779" stroke-width="4"/>
+<path d="M105 153L132 157L136 183L108 181Z" fill="#8a543b" stroke="#d5a66b" stroke-width="4"/>
+<path d="M112 160H129" stroke="#eacb8f" stroke-width="3"/>
+</svg>
