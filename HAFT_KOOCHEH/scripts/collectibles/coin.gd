@@ -23,6 +23,6 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_taken = true
-	monitoring = false
+	set_deferred("monitoring", false)
 	collected.emit(coin_id)
 	queue_free()
