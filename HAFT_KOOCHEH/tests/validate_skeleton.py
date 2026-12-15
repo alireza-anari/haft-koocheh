@@ -105,7 +105,7 @@ def validate() -> None:
     assert 'size = Vector2(1000, 80)' in world
 
     visual = (ROOT / "scripts/player/player_visual.gd").read_text(encoding="utf-8")
-    for marker in ["_front_leg.rotation", "_rear_leg.rotation", "_on_jumped", "_on_landed", "Tween.TRANS_QUAD"]:
+    for marker in ["AnimatedSprite2D", "_build_sprite_frames", "AtlasTexture", "&\"run\"", "_on_jumped", "_on_landed", "Tween.TRANS_QUAD"]:
         assert marker in visual
     coin = (ROOT / "scripts/collectibles/coin.gd").read_text(encoding="utf-8")
     assert "signal collected" in coin and "body.is_in_group(\"player\")" in coin
