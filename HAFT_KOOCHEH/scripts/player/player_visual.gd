@@ -7,7 +7,7 @@ const LEG := preload("res://assets/characters/hero_leg.svg")
 const ARM := preload("res://assets/characters/hero_arm.svg")
 const SCARF := preload("res://assets/characters/hero_scarf.svg")
 
-var _player: CharacterBody2D
+var _player: Variant
 var _torso: Sprite2D
 var _scarf: Sprite2D
 var _front_leg: Node2D
