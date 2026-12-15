@@ -2,7 +2,7 @@ extends Node2D
 ## Presentation shell for the first integrated Bazaar slice.
 ## The canonical LevelController still owns attempts, hazards, failure and restart.
 
-@onready var level: Node2D = $Level
+@onready var level: Variant = $Level
 @onready var score_label: Label = $HUD/ScoreLabel
 @onready var hint_label: Label = $HUD/HintLabel
 @onready var pause_panel: Control = $HUD/PausePanel
@@ -52,7 +52,7 @@ func _on_coin_collected(_coin_id: StringName) -> void:
 
 func _update_score() -> void:
 	if is_instance_valid(score_label):
-		score_label.text = "COINS  %02d   •   SCORE  %04d" % [int(_score / 10), _score]
+		score_label.text = "سکه %02d   •   امتیاز %04d" % [int(_score / 10), _score]
 
 func _on_finish_body_entered(body: Node2D) -> void:
 	if _completed or body != level.active_player:
@@ -60,18 +60,18 @@ func _on_finish_body_entered(body: Node2D) -> void:
 	_completed = true
 	level.active_player.set_gameplay_enabled(false)
 	hint_label.visible = false
-	$HUD/VictoryPanel/ScoreLabel.text = "FINAL SCORE   %04d" % _score
+	$HUD/VictoryPanel/ScoreLabel.text = "امتیاز نهایی   %04d" % _score
 	victory_panel.visible = true
 
 func _on_run_failed(reason: StringName) -> void:
-	var message := "THE STORY ENDS HERE"
+	var message := "این بار نشد"
 	match reason:
 		&"wall":
-			message = "A blocked path stopped the run."
+			message = "مسیر بسته بود؛ دوباره امتحان کن."
 		&"hazard":
-			message = "A market trap caught you."
+			message = "دام بازار غافلگیرت کرد."
 		&"fall":
-			message = "You missed the next platform."
+			message = "سکو را از دست دادی."
 	$HUD/ResultPanel/ReasonLabel.text = message
 	result_panel.visible = true
 	hint_label.visible = false
