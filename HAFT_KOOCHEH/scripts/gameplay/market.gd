@@ -75,7 +75,7 @@ func _build_ground_runs() -> void:
 	var left := -150.0
 	for i in range(GAPS.size() + 1):
 		var right: float = float(GAPS[i][0]) if i < GAPS.size() else END + 1250.0
-		var ground: StaticBody2D = get_node("Ground0%d" % (i + 1)) if i < 4 else $Ground01.duplicate()
+		var ground := (get_node("Ground0%d" % (i + 1)) if i < 4 else $Ground01.duplicate()) as StaticBody2D
 		if i >= 4:
 			add_child(ground)
 		var shape := RectangleShape2D.new()
@@ -87,7 +87,7 @@ func _build_ground_runs() -> void:
 
 func _build_crates() -> void:
 	for i in range(CRATES.size()):
-		var crate: StaticBody2D = $Crate01 if i == 0 else ($Crate02 if i == 1 else $Crate01.duplicate())
+		var crate := ($Crate01 if i == 0 else ($Crate02 if i == 1 else $Crate01.duplicate())) as StaticBody2D
 		if i >= 2:
 			add_child(crate)
 		crate.position.x = float(CRATES[i])
@@ -97,7 +97,7 @@ func _build_crates() -> void:
 
 func _build_floor_hazards() -> void:
 	for i in range(TRAPS.size()):
-		var trap: Area2D = $Hazard01 if i == 0 else ($Hazard02 if i == 1 else preload("res://scenes/obstacles/market_hazard.tscn").instantiate())
+		var trap := ($Hazard01 if i == 0 else ($Hazard02 if i == 1 else preload("res://scenes/obstacles/market_hazard.tscn").instantiate())) as Area2D
 		if i >= 2:
 			add_child(trap)
 		trap.position = Vector2(float(TRAPS[i]), 576.0)
@@ -112,7 +112,7 @@ func _build_hanging_hazards() -> void:
 
 func _build_coins() -> void:
 	for i in range(COIN_POSITIONS.size()):
-		var coin: Area2D = get_node("Coin%02d" % (i + 1)) if i < 8 else preload("res://scenes/collectibles/coin.tscn").instantiate()
+		var coin := (get_node("Coin%02d" % (i + 1)) if i < 8 else preload("res://scenes/collectibles/coin.tscn").instantiate()) as Area2D
 		if i >= 8:
 			add_child(coin)
 		coin.set("coin_id", StringName("bazaar_story_coin_%02d" % i))
