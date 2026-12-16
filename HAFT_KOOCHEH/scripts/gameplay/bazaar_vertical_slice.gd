@@ -16,12 +16,13 @@ var _paused := false
 
 const Style = preload("res://scripts/app/style.gd")
 const Route = preload("res://scripts/gameplay/market.gd")
-const NAMES = ["راستهٔ مسگرها","تیمچهٔ فرش","گذر فانوس‌ها"]
+const NAMES = ["دروازهٔ مسگرها","تیمچهٔ فرش","کتابخانهٔ قصه‌ها"]
 var checkpoint := 0
 var bank := 0
 var music:AudioStreamPlayer
 var progress:ProgressBar
 var hint_time := 0.0
+var _ceiling_hints_seen: Dictionary = {}
 
 func _ready() -> void:
 	music = Style.music(self)
@@ -71,10 +72,14 @@ func _process(_delta: float) -> void:
 	if checkpoint < 2 and physics_x >= Route.SECTIONS[checkpoint + 1]:
 		checkpoint += 1
 		bank = _score
-		level.set_meta("checkpoint",checkpoint)
+		level.set_meta("checkpoint", checkpoint)
 		$HUD/AreaLabel.text = NAMES[checkpoint]
-		_hint("نقطهٔ ادامه ثبت شد")
-		_sound("coin",0.76)
+		_hint("فانوس مسیر روشن شد")
+		_sound("coin", 0.76)
+	for ceiling_x: float in Route.CEILINGS:
+		if physics_x >= ceiling_x - 250.0 and physics_x < ceiling_x - 150.0 and not _ceiling_hints_seen.has(ceiling_x):
+			_ceiling_hints_seen[ceiling_x] = true
+			_hint("زیر طاق کوتاه، روی زمین بمان")
 	hint_time -= _delta
 	if hint_time<=0: hint_label.hide()
 
@@ -88,6 +93,7 @@ func _bind_world_objects() -> void:
 	_hint("روی نشان طلایی بپر  •  لمس صفحه" if checkpoint==0 else NAMES[checkpoint])
 	music.stream_paused = false
 	_completed = false
+	_ceiling_hints_seen.clear()
 	_update_score()
 	for node: Node in _observed_world.find_children("*", "Area2D", true, false):
 		if node.has_signal("collected"):
@@ -120,7 +126,7 @@ func _on_finish_body_entered(body: Node2D) -> void:
 	if _score>Style.read("best",0): Style.save("best",_score)
 	level.active_player.set_gameplay_enabled(false)
 	hint_label.visible = false
-	$HUD/VictoryPanel/ScoreLabel.text = "سکه %d از ۲۴    •    رکورد %d" % [_score/10,Style.read("best",0)]
+	$HUD/VictoryPanel/ScoreLabel.text = "سکه %d از ۳۶    •    رکورد %d" % [_score/10,Style.read("best",0)]
 	victory_panel.visible = true
 
 func _on_run_failed(reason: StringName) -> void:
