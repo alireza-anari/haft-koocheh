@@ -22,6 +22,7 @@ EXPECTED_SCRIPTS = {
     "scripts/player/player_controller.gd",
     "scripts/player/player_visual.gd",
     "tests/test_bazaar_vertical_slice.gd",
+    "tests/test_physics_interpolation.gd",
     "tests/test_auto_run.gd",
     "tests/test_failure_restart.gd",
     "tests/test_jump.gd",
@@ -62,7 +63,7 @@ def validate() -> None:
     expected = {
         "application": {"config/name": '"HAFT KOOCHEH"', "run/main_scene": '"res://scenes/app/main.tscn"'},
         "display": {"window/size/viewport_width": "1280", "window/size/viewport_height": "720", "window/stretch/mode": '"canvas_items"', "window/stretch/aspect": '"keep"', "window/handheld/orientation": "0"},
-        "physics": {"common/physics_ticks_per_second": "60"},
+        "physics": {"common/physics_ticks_per_second": "60", "common/physics_interpolation": "true"},
         "rendering": {"renderer/rendering_method": '"gl_compatibility"', "renderer/rendering_method.mobile": '"gl_compatibility"'},
     }
     for section, values in expected.items():
