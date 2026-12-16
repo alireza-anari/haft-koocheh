@@ -158,7 +158,7 @@ func _run() -> void:
 		return
 	if not _expect(game.checkpoint == 1 and game._score == 120, "Checkpoint restart must preserve the first act score"):
 		return
-	var remaining_coins := level.world.find_children("*", "Area2D", true, false).filter(func(node: Node) -> bool: return node.has_signal("collected"))
+	var remaining_coins: Array = level.world.find_children("*", "Area2D", true, false).filter(func(node: Node) -> bool: return node.has_signal("collected"))
 	if not _expect(remaining_coins.size() == 24, "Checkpoint restart must rebuild exactly the remaining 24 coins"):
 		return
 	while player.global_position.x < 6340.0 and level.run_state == &"RUNNING" and guard < 420:
