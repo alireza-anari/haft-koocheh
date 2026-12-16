@@ -39,6 +39,7 @@ EXPECTED_SCENES = {
     "scenes/gameplay/bazaar_vertical_slice.tscn",
     "scenes/obstacles/hazard.tscn",
     "scenes/obstacles/market_hazard.tscn",
+    "scenes/obstacles/hanging_hazard.tscn",
     "scenes/player/player.tscn",
 }
 EXPECTED_ART = {
@@ -118,6 +119,14 @@ def validate() -> None:
     assert "Engine.get_physics_interpolation_fraction()" in market_script
     assert "lerpf(previous_player_x, current_player_x, alpha)" in market_script
     assert "Vector2(render_player_x,599)" in market_script
+
+    market = (ROOT / "scripts/gameplay/market.gd").read_text(encoding="utf-8")
+    for route_contract in ["const END := 18000.0", "const GAPS := [", "const CRATES := [", "const TRAPS := [", "const CEILINGS := [", "const JUMP_CUES := [", "const COIN_POSITIONS := [", "_build_hanging_hazards()", "_draw_far_city", "_draw_mid_bazaar", "_draw_story_landmarks"]:
+        assert route_contract in market, route_contract
+    hanging = (ROOT / "scenes/obstacles/hanging_hazard.tscn").read_text(encoding="utf-8")
+    assert 'type="Area2D"' in hanging and 'path="res://scripts/obstacles/hazard.gd"' in hanging
+    shell = (ROOT / "scripts/gameplay/bazaar_vertical_slice.gd").read_text(encoding="utf-8")
+    assert 'از ۳۶' in shell and "Route.CEILINGS" in shell
 
     coin = (ROOT / "scripts/collectibles/coin.gd").read_text(encoding="utf-8")
     assert "signal collected" in coin and "body.is_in_group(\"player\")" in coin
