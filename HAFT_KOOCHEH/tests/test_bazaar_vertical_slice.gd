@@ -83,4 +83,51 @@ func _run() -> void:
 	print("PASS: flagship Bazaar route — 34 authored jumps, 6 grounded ceiling passages, 36 coins, 3 acts, 2 checkpoints and finish")
 	game.queue_free()
 	await process_frame
+
+	# Negative control: skipping the first authored cue must fail at the first crate.
+	game = SLICE.instantiate()
+	root.add_child(game)
+	await process_frame
+	level = game.get_node("Level")
+	guard = 0
+	while level.run_state != &"RUNNING" and guard < 180:
+		await physics_frame
+		guard += 1
+	player = level.active_player
+	while player.global_position.x < 720.0 and level.run_state == &"RUNNING" and guard < 360:
+		await physics_frame
+		guard += 1
+	if not _expect(level.run_state == &"FAILED" and level.failure_reason == &"wall", "Skipping the first jump cue must fail at the first crate"):
+		return
+	if not _expect(game.result_panel.visible, "Failure feedback must be visible after a missed mandatory cue"):
+		return
+	game.queue_free()
+	await process_frame
+
+	# Negative control: jumping into a low arch must fail; the authored route passes it grounded.
+	game = SLICE.instantiate()
+	root.add_child(game)
+	await process_frame
+	level = game.get_node("Level")
+	guard = 0
+	while level.run_state != &"RUNNING" and guard < 180:
+		await physics_frame
+		guard += 1
+	player = level.active_player
+	player.global_position = Vector2(2050.0, 550.0)
+	player.reset_physics_interpolation()
+	level.world.call("reset_render_follow")
+	player.request_jump()
+	await physics_frame
+	if not _expect(player.velocity.y < 0.0, "Low-arch negative test jump did not launch"):
+		return
+	guard = 0
+	while level.run_state == &"RUNNING" and guard < 45:
+		await physics_frame
+		guard += 1
+	if not _expect(level.run_state == &"FAILED" and level.failure_reason == &"hazard", "Jumping into the low arch must be lethal"):
+		return
+	print("PASS: missed jump cue and low-arch counter-beat are enforced by live collision")
+	game.queue_free()
+	await process_frame
 	quit(0)
