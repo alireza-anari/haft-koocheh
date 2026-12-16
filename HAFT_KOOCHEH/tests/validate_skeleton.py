@@ -119,7 +119,7 @@ def validate() -> None:
     market_script = (ROOT / "scripts/gameplay/market.gd").read_text(encoding="utf-8")
     assert "Engine.get_physics_interpolation_fraction()" in market_script
     assert "lerpf(previous_player_x, current_player_x, alpha)" in market_script
-    assert "Vector2(render_player_x,599)" in market_script
+    assert "Vector2(render_player_x, 599)" in market_script
 
     market = (ROOT / "scripts/gameplay/market.gd").read_text(encoding="utf-8")
     for route_contract in ["const END := 18000.0", "const GAPS := [", "const CRATES := [", "const TRAPS := [", "const CEILINGS := [", "const JUMP_CUES := [", "const COIN_POSITIONS := [", "_build_hanging_hazards()", "_draw_far_city", "_draw_mid_bazaar", "_draw_story_landmarks"]:
