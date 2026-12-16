@@ -1,5 +1,25 @@
 # Project State — HAFT KOOCHEH ۱.۳
 
+## Product vertical slice in progress — 2026-12-17
+
+The latest product work is isolated on `product/flagship-bazaar-level-01`, stacked on
+`phase-1.6-physics-interpolation`. It does not modify `main`.
+
+- The playable Bazaar prototype is being expanded into one handcrafted flagship level.
+- The level design source of truth is [FLAGSHIP_LEVEL_01_DESIGN.md](FLAGSHIP_LEVEL_01_DESIGN.md).
+- Current authored contract: 34 mandatory jump cues, 12 gaps, 12 crates, 10 floor hazards,
+  6 low-arch no-jump passages, 36 optional coins, three acts and two checkpoints.
+- The first implementation adds grounded low-arch hazards, checkpoint-aware coin banking,
+  three narrative districts, layered parallax drawing and an executable full-route test.
+- CI, rendered visual QA, Android artifact verification and physical Samsung A16 QA are
+  separate gates. The level is not declared final until those gates have evidence.
+
+Earlier 1.3 / 1.5 / 1.6 records below are historical baselines and are not rewritten by
+this product branch.
+
+---
+
+
 وضعیت فنی COMPLETE؛ منتظر بررسی مدیر پروژه. مرحله۱.۴ آغاز نشده است.
 مبنا: HAFT_KOOCHEH_phase_1_2.zip، 140فایل، همه مسیرها حفظ شده‌اند.
 
