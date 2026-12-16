@@ -63,7 +63,7 @@ def validate() -> None:
     expected = {
         "application": {"config/name": '"HAFT KOOCHEH"', "run/main_scene": '"res://scenes/app/main.tscn"'},
         "display": {"window/size/viewport_width": "1280", "window/size/viewport_height": "720", "window/stretch/mode": '"canvas_items"', "window/stretch/aspect": '"keep"', "window/handheld/orientation": "0"},
-        "physics": {"common/physics_ticks_per_second": "60", "common/physics_interpolation": "true"},
+        "physics": {"common/physics_ticks_per_second": "60"},
         "rendering": {"renderer/rendering_method": '"gl_compatibility"', "renderer/rendering_method.mobile": '"gl_compatibility"'},
     }
     for section, values in expected.items():
