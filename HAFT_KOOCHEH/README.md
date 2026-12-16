@@ -1,5 +1,13 @@
 # وضعیت جاری: HAFT KOOCHEH ۱.۳
 
+## Product vertical slice in progress
+
+The current flagship-level work is isolated on
+`product/flagship-bazaar-level-01` (stacked on `phase-1.6-physics-interpolation`).
+It does not modify `main`. See [the Flagship Level 01 design and acceptance gates](docs/FLAGSHIP_LEVEL_01_DESIGN.md).
+Do not treat earlier disconnected version labels or APK links as canonical releases.
+
+
 Collision، Hazard، Failure و Restart به Prototype افزوده شده‌اند؛ QA-001B و QA-002 بازند.
 روش اجرای جاری در بخش «تحویل جاری: ۱.۳» پایین همین فایل است؛ بخش‌های پیشین تاریخچه‌اند.
 Main Scene پیش‌فرض همچنان عنوان است. بخش ۰.۲ زیر مرجع تاریخی پیش از گیم‌پلی است.

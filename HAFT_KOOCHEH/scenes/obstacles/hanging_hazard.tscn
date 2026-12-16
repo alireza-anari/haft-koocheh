@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/obstacles/hazard.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/obstacles/spike_hazard.svg" id="2_art"]
+
+[sub_resource type="RectangleShape2D" id="HangingHazardShape"]
+size = Vector2(76, 38)
+
+[node name="HangingHazard" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_script")
+hazard_id = &"bazaar_low_arch"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("HangingHazardShape")
+
+[node name="Visual" type="Sprite2D" parent="."]
+position = Vector2(0, 7)
+texture = ExtResource("2_art")
+flip_v = true
+scale = Vector2(0.82, 0.58)
