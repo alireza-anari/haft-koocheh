@@ -10,9 +10,13 @@ const LOOT = [510,600,900,1440,1710,1975,2350,3050,4160,4640,5100,5480,5855,6300
 var elapsed := 0.0
 var sparks: Array = []
 var camera_x := 0.0
+var previous_player_x := 160.0
+var current_player_x := 160.0
+var render_player_x := 160.0
 var checkpoint := 0
 
 func _ready():
+	process_physics_priority = 1
 	checkpoint = get_parent().get_meta("checkpoint",0)
 	$Start.position.x = SECTIONS[checkpoint]
 	$Finish.position.x = END
@@ -50,6 +54,7 @@ func _ready():
 			coin.collected.connect(func(_id): burst(coin.position,16))
 	$Player.z_index = 4
 	$Player.position = $Start.position
+	reset_render_follow()
 	$Player/Camera2D.position_smoothing_enabled = false
 	$Player/Camera2D.limit_top = 0
 	$Player/Camera2D.limit_bottom = 720
@@ -60,15 +65,35 @@ func burst(at:Vector2,count:int):
 	for i in count:
 		sparks.append([at,Vector2(randf_range(-120,95),randf_range(-165,-36)),0.38,randf_range(1.3,4)])
 
+func _physics_process(_delta: float) -> void:
+	# Run after PlayerController (priority 0) to capture the completed physics tick.
+	previous_player_x = current_player_x
+	current_player_x = $Player.position.x
+
 func _process(dt):
 	elapsed += dt
-	camera_x = $Player.position.x-280
+	_update_render_follow(Engine.get_physics_interpolation_fraction())
 	for p in sparks:
 		p[0] += p[1]*dt
 		p[1].y += dt*440
 		p[2] -= dt
 	while sparks.size() and sparks[0][2]<=0: sparks.pop_front()
 	queue_redraw()
+
+func _update_render_follow(fraction: float) -> void:
+	var alpha := clampf(fraction, 0.0, 1.0)
+	render_player_x = lerpf(previous_player_x, current_player_x, alpha)
+	camera_x = render_player_x - 280.0
+
+func reset_render_follow() -> void:
+	var player_x: float = $Player.position.x
+	previous_player_x = player_x
+	current_player_x = player_x
+	render_player_x = player_x
+	camera_x = player_x - 280.0
+
+func get_render_player_x() -> float:
+	return render_player_x
 
 func _draw():
 	var x = camera_x
@@ -115,7 +140,7 @@ func _draw():
 			for r in [80,48,30]: draw_circle(Vector2(a,248),r,Color(1,0.72,0.15,0.15))
 			draw_colored_polygon(PackedVector2Array([Vector2(a,212),Vector2(a+24,248),Vector2(a,284),Vector2(a-24,248)]),Color("ffdc84"))
 	if $Player.is_on_floor():
-		draw_set_transform(Vector2($Player.position.x,599),0,Vector2(1,0.16))
+		draw_set_transform(Vector2(render_player_x,599),0,Vector2(1,0.16))
 		draw_circle(Vector2.ZERO,39,Color(0.1,0.04,0.08,0.6))
 		draw_set_transform(Vector2.ZERO)
 	for p in sparks: draw_circle(p[0],p[3],Color(1,0.79,0.42,p[2]*2.6))

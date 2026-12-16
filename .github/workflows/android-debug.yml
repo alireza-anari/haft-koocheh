@@ -136,6 +136,8 @@ jobs:
           set -euo pipefail
           "$GODOT_BIN" --headless --editor --path "$PROJECT_DIR" --quit
           "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script res://tests/test_bazaar_vertical_slice.gd
+          "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script res://tests/test_jump.gd
+          "$GODOT_BIN" --headless --path "$PROJECT_DIR" --script res://tests/test_physics_interpolation.gd
           "$GODOT_BIN" --headless --path "$PROJECT_DIR" --quit-after 3
 
       - name: Export title and playable prototype Debug APKs

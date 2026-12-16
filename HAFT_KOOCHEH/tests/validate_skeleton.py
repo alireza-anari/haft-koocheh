@@ -22,6 +22,7 @@ EXPECTED_SCRIPTS = {
     "scripts/player/player_controller.gd",
     "scripts/player/player_visual.gd",
     "tests/test_bazaar_vertical_slice.gd",
+    "tests/test_physics_interpolation.gd",
     "tests/test_auto_run.gd",
     "tests/test_failure_restart.gd",
     "tests/test_jump.gd",
@@ -62,7 +63,7 @@ def validate() -> None:
     expected = {
         "application": {"config/name": '"HAFT KOOCHEH"', "run/main_scene": '"res://scenes/app/main.tscn"'},
         "display": {"window/size/viewport_width": "1280", "window/size/viewport_height": "720", "window/stretch/mode": '"canvas_items"', "window/stretch/aspect": '"keep"', "window/handheld/orientation": "0"},
-        "physics": {"common/physics_ticks_per_second": "60"},
+        "physics": {"common/physics_ticks_per_second": "60", "common/physics_interpolation": "true"},
         "rendering": {"renderer/rendering_method": '"gl_compatibility"', "renderer/rendering_method.mobile": '"gl_compatibility"'},
     }
     for section, values in expected.items():
@@ -110,6 +111,14 @@ def validate() -> None:
     visual = (ROOT / "scripts/player/player_visual.gd").read_text(encoding="utf-8")
     for marker in ["AnimatedSprite2D", "_build_sprite_frames", "AtlasTexture", "&\"run\"", "_on_jumped", "_on_landed", "Tween.TRANS_QUAD"]:
         assert marker in visual
+    player_controller = (ROOT / "scripts/player/player_controller.gd").read_text(encoding="utf-8")
+    configure = player_controller.split("func configure", 1)[1].split("func freeze_on_failure", 1)[0]
+    assert "reset_physics_interpolation()" in configure
+    market_script = (ROOT / "scripts/gameplay/market.gd").read_text(encoding="utf-8")
+    assert "Engine.get_physics_interpolation_fraction()" in market_script
+    assert "lerpf(previous_player_x, current_player_x, alpha)" in market_script
+    assert "Vector2(render_player_x,599)" in market_script
+
     coin = (ROOT / "scripts/collectibles/coin.gd").read_text(encoding="utf-8")
     assert "signal collected" in coin and "body.is_in_group(\"player\")" in coin
 
