@@ -233,7 +233,7 @@ func _draw() -> void:
 
 func _draw_far_city(view_left: float, act: int) -> void:
 	var parallax := view_left * 0.16
-	var base_color := [Color("35435b"), Color("3b4059"), Color("343a5a")][act]
+	var base_color: Color = [Color("35435b"), Color("3b4059"), Color("343a5a")][act]
 	for tile_index in range(floori(parallax / 1500.0) - 1, floori(parallax / 1500.0) + 3):
 		var start := view_left - parallax + tile_index * 1500.0
 		for item in 3:
@@ -253,8 +253,8 @@ func _draw_far_city(view_left: float, act: int) -> void:
 
 func _draw_mid_bazaar(view_left: float, act: int) -> void:
 	var parallax := view_left * 0.42
-	var stone := [Color("765347"), Color("62505a"), Color("51445e")][act]
-	var tile_color := [Color("1c8587"), Color("287e8c"), Color("345d88")][act]
+	var stone: Color = [Color("765347"), Color("62505a"), Color("51445e")][act]
+	var tile_color: Color = [Color("1c8587"), Color("287e8c"), Color("345d88")][act]
 	for tile_index in range(floori(parallax / 1800.0) - 1, floori(parallax / 1800.0) + 3):
 		var start := view_left - parallax + tile_index * 1800.0
 		for arch_index in 3:
