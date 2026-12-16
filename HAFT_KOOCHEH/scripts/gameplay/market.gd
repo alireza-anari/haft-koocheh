@@ -183,22 +183,6 @@ func _draw() -> void:
 		var pos := Vector2(x + fposmod(i * 119.3 - x * 0.65 + elapsed * 11.0, 1290.0), fposmod(i * 231.0 - elapsed * 18.0, 580.0))
 		draw_circle(pos, 1.8, Color(1.0, 0.8, 0.4, 0.35 + 0.3 * sin(elapsed * 3.0 + i)))
 
-	# Low-arch passages are visually coded as "stay grounded" beats, never as jump cues.
-	for center in CEILINGS:
-		if absf(float(center) - x - 640.0) < 720.0:
-			var pulse := 0.5 + 0.5 * sin(elapsed * 2.8 + float(center) * 0.01)
-			draw_line(Vector2(center - 58, 584), Vector2(center + 58, 584), Color(0.25, 0.88, 0.82, 0.35 + pulse * 0.3), 4.0, true)
-			for dx in [-18.0, 0.0, 18.0]:
-				draw_circle(Vector2(center + dx, 584), 3.0, Color("9ff4dc"))
-
-	# Authored take-off cues are consistent and visible before every mandatory jump.
-	for cue in JUMP_CUES:
-		if absf(cue - x - 640.0) > 700.0:
-			continue
-		for dx in [-18.0, 0.0, 18.0]:
-			var point := Vector2(cue + dx, 613.0)
-			draw_colored_polygon(PackedVector2Array([point + Vector2(-7, 0), point + Vector2(0, -8), point + Vector2(7, 0), point + Vector2(0, 7)]), Color("ffe6a0"))
-
 	draw_rect(Rect2(x - 8, 600, 1300, 122), Color("140f21"))
 	for i in range(floori(x / 84.0) - 1, floori(x / 84.0) + 17):
 		var a := i * 84.0
@@ -218,6 +202,22 @@ func _draw() -> void:
 		for spike_x in range(gap[0] + 10, gap[1], 20):
 			draw_colored_polygon(PackedVector2Array([Vector2(spike_x - 10, 720), Vector2(spike_x, 665), Vector2(spike_x + 9, 720)]), Color("9c7071"))
 			draw_line(Vector2(spike_x - 9, 720), Vector2(spike_x, 665), Color("ffc393"), 2.0, true)
+
+	# Low-arch passages are visually coded as "stay grounded" beats, never as jump cues.
+	for center in CEILINGS:
+		if absf(float(center) - x - 640.0) < 720.0:
+			var pulse := 0.5 + 0.5 * sin(elapsed * 2.8 + float(center) * 0.01)
+			draw_line(Vector2(center - 58, 584), Vector2(center + 58, 584), Color(0.25, 0.88, 0.82, 0.35 + pulse * 0.3), 4.0, true)
+			for dx in [-18.0, 0.0, 18.0]:
+				draw_circle(Vector2(center + dx, 584), 3.0, Color("9ff4dc"))
+
+	# Authored take-off cues are consistent and visible before every mandatory jump.
+	for cue in JUMP_CUES:
+		if absf(cue - x - 640.0) > 700.0:
+			continue
+		for dx in [-18.0, 0.0, 18.0]:
+			var point := Vector2(cue + dx, 613.0)
+			draw_colored_polygon(PackedVector2Array([point + Vector2(-7, 0), point + Vector2(0, -8), point + Vector2(7, 0), point + Vector2(0, 7)]), Color("ffe6a0"))
 
 	for center in TRAPS:
 		if absf(float(center) - x - 640.0) < 720.0:
@@ -281,7 +281,6 @@ func _draw_mid_bazaar(view_left: float, act: int) -> void:
 
 func _draw_story_landmarks(view_left: float, act: int) -> void:
 	var landmarks := [5700.0, 11700.0, 17650.0]
-	var titles := ["مسگرها", "تیمچهٔ فرش", "کتابخانهٔ قصه‌ها"]
 	for i in range(landmarks.size()):
 		var world_x: float = landmarks[i]
 		if absf(world_x - view_left - 640.0) > 900.0:
@@ -297,6 +296,6 @@ func _draw_story_landmarks(view_left: float, act: int) -> void:
 			draw_line(Vector2(world_x - 16, 289 + line_index * 10), Vector2(world_x + 16, 289 + line_index * 10), Color("f4d18c", glow), 2.0)
 		draw_circle(Vector2(world_x, 248), 10, Color("ffe4a3", glow))
 		# A distant story landmark is a visual beat, not a gameplay collectible.
-		if i < act:
+		if i <= act:
 			draw_circle(Vector2(world_x, 300), 104, Color("f4c77c", 0.05))
 
