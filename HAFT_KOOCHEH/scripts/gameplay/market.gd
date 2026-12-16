@@ -27,7 +27,7 @@ const JUMP_CUES := [
 	15990.0, 16350.0, 16940.0, 17455.0
 ]
 const COIN_POSITIONS := [
-	Vector2(680, 460), Vector2(900, 540), Vector2(1295, 460), Vector2(1890, 460),
+	Vector2(680, 460), Vector2(900, 568), Vector2(1295, 460), Vector2(1890, 460),
 	Vector2(2460, 460), Vector2(2820, 460), Vector2(3450, 460), Vector2(3960, 460),
 	Vector2(4420, 460), Vector2(4990, 460), Vector2(5430, 460), Vector2(5790, 460),
 	Vector2(6480, 460), Vector2(6930, 460), Vector2(7345, 460), Vector2(8050, 460),
@@ -35,7 +35,7 @@ const COIN_POSITIONS := [
 	Vector2(10480, 460), Vector2(11130, 460), Vector2(11530, 460), Vector2(11885, 460),
 	Vector2(12680, 460), Vector2(13030, 460), Vector2(13490, 460), Vector2(14230, 460),
 	Vector2(14630, 460), Vector2(15050, 460), Vector2(15780, 460), Vector2(16130, 460),
-	Vector2(16490, 460), Vector2(17080, 460), Vector2(17595, 460), Vector2(17800, 540)
+	Vector2(16490, 460), Vector2(17080, 460), Vector2(17595, 460), Vector2(17800, 568)
 ]
 
 var elapsed := 0.0
