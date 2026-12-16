@@ -44,6 +44,8 @@ One jump request is used for each mandatory crate, floor hazard, and gap. The ju
 | Acts | 3 | Brass Gate, Carpet Arcade, Archive Approach |
 | Checkpoints | 2 | x=6,100 and x=12,100; bank 12 coins per completed act |
 
+The flagship route contains **34 mandatory jump cues, 12 gaps, 12 crates, 10 floor hazards, 6 low-arch no-jump passages, 36 optional coins, and three acts**. The executable arrays in `scripts/gameplay/market.gd` are the source of truth.
+
 ## Authored beat map
 
 All coordinates are world X positions. `JUMP_CUES` in `scripts/gameplay/market.gd` is the canonical take-off list; obstacle centers are approximately 110 px after their cue.
