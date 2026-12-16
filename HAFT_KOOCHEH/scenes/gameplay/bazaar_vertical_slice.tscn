@@ -33,7 +33,7 @@ offset_right = 430.0
 offset_bottom = 100.0
 theme_override_colors/font_color = Color(0.9, 0.96, 0.91, 1)
 theme_override_font_sizes/font_size = 18
-text = "سکه ۰۰   •   امتیاز ۰۰۰۰"
+text = "سکه ۰۰ از ۳۶   •   امتیاز ۰۰۰۰"
 text_direction = 2
 
 [node name="PauseButton" type="Button" parent="HUD"]
@@ -172,7 +172,7 @@ offset_right = 980.0
 offset_bottom = 245.0
 theme_override_colors/font_color = Color(1, 0.9, 0.68, 1)
 theme_override_font_sizes/font_size = 42
-text = "به دروازه رسیدی"
+text = "کتاب قصه‌ها دوباره پیدا شد"
 text_direction = 2
 horizontal_alignment = 1
 
