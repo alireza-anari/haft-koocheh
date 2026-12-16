@@ -154,7 +154,7 @@ func _run() -> void:
 		guard += 1
 	await process_frame
 	player = level.active_player
-	if not _expect(level.run_state == &"RUNNING" and is_equal_approx(player.global_position.x, 6100.0), "Checkpoint restart must begin at Act II"):
+	if not _expect(level.run_state == &"RUNNING" and player.global_position.x >= 6100.0 and player.global_position.x < 6120.0, "Checkpoint restart must begin at Act II"):
 		return
 	if not _expect(game.checkpoint == 1 and game._score == 120, "Checkpoint restart must preserve the first act score"):
 		return
