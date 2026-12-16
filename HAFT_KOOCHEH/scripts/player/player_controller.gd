@@ -37,6 +37,7 @@ func configure(start: Vector2, kill_y: float) -> void:
 	_wall_contact = false
 	_outside_bounds = false
 	velocity = Vector2.ZERO
+	reset_physics_interpolation()
 	set_gameplay_enabled(false)
 
 func freeze_on_failure() -> void:
