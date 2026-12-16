@@ -130,4 +130,52 @@ func _run() -> void:
 	print("PASS: missed jump cue and low-arch counter-beat are enforced by live collision")
 	game.queue_free()
 	await process_frame
+
+	# Checkpoint resume must bank the completed act and rebuild only the remaining coins.
+	game = SLICE.instantiate()
+	root.add_child(game)
+	await process_frame
+	level = game.get_node("Level")
+	guard = 0
+	while level.run_state != &"RUNNING" and guard < 180:
+		await physics_frame
+		guard += 1
+	var old_attempt: int = level.attempt_id
+	game.checkpoint = 1
+	game.bank = 120
+	level.set_meta("checkpoint", 1)
+	level.restart_run()
+	guard = 0
+	while level.attempt_id == old_attempt and guard < 120:
+		await process_frame
+		guard += 1
+	while level.run_state != &"RUNNING" and guard < 240:
+		await physics_frame
+		guard += 1
+	await process_frame
+	player = level.active_player
+	if not _expect(level.run_state == &"RUNNING" and is_equal_approx(player.global_position.x, 6100.0), "Checkpoint restart must begin at Act II"):
+		return
+	if not _expect(game.checkpoint == 1 and game._score == 120, "Checkpoint restart must preserve the first act score"):
+		return
+	var remaining_coins := level.world.find_children("*", "Area2D", true, false).filter(func(node: Node) -> bool: return node.has_signal("collected"))
+	if not _expect(remaining_coins.size() == 24, "Checkpoint restart must rebuild exactly the remaining 24 coins"):
+		return
+	while player.global_position.x < 6340.0 and level.run_state == &"RUNNING" and guard < 420:
+		await physics_frame
+		guard += 1
+	if not _expect(player.is_on_floor(), "Act II first jump cue must be grounded after checkpoint restart"):
+		return
+	player.request_jump()
+	await physics_frame
+	if not _expect(player.velocity.y < 0.0 and level.run_state == &"RUNNING", "Act II first obstacle must remain playable after checkpoint restart"):
+		return
+	while player.global_position.x < 6500.0 and level.run_state == &"RUNNING" and guard < 480:
+		await physics_frame
+		guard += 1
+	if not _expect(level.run_state == &"RUNNING" and game._score >= 130, "Checkpoint restart must collect the first new-act coin without losing banked score"):
+		return
+	print("PASS: checkpoint restart banks 12 coins and rebuilds the remaining route")
+	game.queue_free()
+	await process_frame
 	quit(0)
