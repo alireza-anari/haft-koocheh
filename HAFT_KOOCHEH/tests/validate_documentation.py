@@ -20,7 +20,7 @@ EXPECTED_SCENES = {
     "scenes/gameplay/prototype_run.tscn", "scenes/gameplay/failure_prototype.tscn",
     "scenes/gameplay/failure_world.tscn", "scenes/gameplay/bazaar_world.tscn",
     "scenes/gameplay/bazaar_vertical_slice.tscn", "scenes/obstacles/hazard.tscn",
-    "scenes/obstacles/market_hazard.tscn", "scenes/player/player.tscn",
+    "scenes/obstacles/market_hazard.tscn", "scenes/obstacles/hanging_hazard.tscn", "scenes/player/player.tscn",
 }
 EXPECTED_ASSETS = {
     "assets/characters/hero_torso.svg", "assets/characters/hero_leg.svg",
@@ -79,6 +79,12 @@ def validate() -> None:
     assert {x for x in sources if x.endswith(".svg")} == EXPECTED_ASSETS
     assert {x for x in sources if x.endswith(".webp")} == {"assets/characters/hero_atlas.webp"}
     assert not (ROOT / "export_presets.cfg").exists()
+    flagship = ROOT / "docs/FLAGSHIP_LEVEL_01_DESIGN.md"
+    assert flagship.is_file()
+    flagship_text = flagship.read_text(encoding="utf-8")
+    for phrase in ["34 mandatory jump cues", "12 gaps", "12 crates", "10 floor hazards", "6 low-arch no-jump passages", "36 optional coins", "three acts"]:
+        assert phrase in flagship_text, phrase
+
     brief = ROOT / "docs/PHASE_1_5_ART_DIRECTION_GAMEPLAY_BRIEF.md"
     assert brief.is_file() and "Persian storybook cinema" in brief.read_text(encoding="utf-8")
 
