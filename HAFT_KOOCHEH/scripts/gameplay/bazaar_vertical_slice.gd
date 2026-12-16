@@ -62,9 +62,13 @@ func _process(_delta: float) -> void:
 		_observed_world = level.world
 		_bind_world_objects()
 	if not is_instance_valid(level.active_player) or _completed or result_panel.visible: return
-	var x:float = level.active_player.position.x
-	progress.value = 100*(x-160)/(Route.END-210)
-	if checkpoint<2 and x>=Route.SECTIONS[checkpoint+1]:
+	var physics_x: float = level.active_player.position.x
+	var render_x: float = physics_x
+	if is_instance_valid(_observed_world) and _observed_world.has_method("get_render_player_x"):
+		render_x = float(_observed_world.call("get_render_player_x"))
+	progress.value = 100.0 * (render_x - 160.0) / (Route.END - 210.0)
+	# Checkpoint decisions remain on authoritative physics coordinates.
+	if checkpoint < 2 and physics_x >= Route.SECTIONS[checkpoint + 1]:
 		checkpoint += 1
 		bank = _score
 		level.set_meta("checkpoint",checkpoint)
