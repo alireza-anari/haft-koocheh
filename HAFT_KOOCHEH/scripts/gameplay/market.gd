@@ -163,7 +163,7 @@ func _draw() -> void:
 	if act == 1:
 		sky_tint = Color.WHITE.lerp(Color("ffb08d"), clampf((x - SECTIONS[1]) / 1500.0, 0.0, 0.48))
 	elif act == 2:
-		sky_tint = Color("d7d9ed").lerp(Color("9096e9"), clampf((x - SECTIONS[2]) / 2600.0, 0.0, 0.55))
+		sky_tint = Color("a6bde2").lerp(Color("fff0c4"), clampf((x - SECTIONS[2]) / 5200.0, 0.0, 0.68))
 
 	var scroll := x * 0.32 + 150.0
 	var tile := floori(scroll / 1440.0)
@@ -278,6 +278,21 @@ func _draw_mid_bazaar(view_left: float, act: int) -> void:
 			Vector2(start + 742, 470), Vector2(start + 628, 470)
 		]), Color("9c3e42"))
 		draw_line(Vector2(start + 685, 320), Vector2(start + 685, 470), Color("e6c27f"), 3.0, true)
+		# Warm copper lanterns swing gently; their light stays above the hazard preview lane.
+		for lantern_index in 3:
+			var lantern_x: float = start + 210.0 + lantern_index * 560.0
+			var lantern_y: float = 205.0 + float(lantern_index % 2) * 38.0
+			var lantern_sway: float = sin(elapsed * 1.55 + float(tile_index) * 0.7 + float(lantern_index)) * 7.0
+			var lantern_pos := Vector2(lantern_x + lantern_sway, lantern_y)
+			var lantern_glow := 0.08 + 0.035 * (0.5 + 0.5 * sin(elapsed * 2.2 + float(lantern_index)))
+			draw_line(Vector2(lantern_x, 72), lantern_pos + Vector2(0, -18), Color("d9b879", 0.82), 3.0, true)
+			draw_circle(lantern_pos, 34.0, Color(1.0, 0.67, 0.29, lantern_glow))
+			draw_colored_polygon(PackedVector2Array([
+				lantern_pos + Vector2(-16, -18), lantern_pos + Vector2(16, -18),
+				lantern_pos + Vector2(12, 18), lantern_pos + Vector2(0, 28),
+				lantern_pos + Vector2(-12, 18)
+			]), Color("bd7a3d"))
+			draw_rect(Rect2(lantern_pos.x - 9, lantern_pos.y - 11, 18, 24), Color("ffe6a5", 0.86))
 
 func _draw_story_landmarks(view_left: float, act: int) -> void:
 	var landmarks := [5700.0, 11700.0, 17650.0]
